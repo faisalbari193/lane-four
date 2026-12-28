@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* Tokens mirror the color variables and text styles in the Figma file. */
+@theme {
+  --color-pool: #9adde6;
+  --color-deep: #0a3a4a;
+  --color-shallow: #e3f5f8;
+  --color-float: #cf2e22;
+  --color-muted: #3f6470;
+  --color-line: #b9d9df;
+  --font-sans: "Gabarito Variable", system-ui, sans-serif;
+
+  --text-display: 3.5rem;
+  --text-display--line-height: 3.25rem;
+  --text-heading: 2.375rem;
+  --text-heading--line-height: 2.625rem;
+  --text-title: 1.5rem;
+  --text-title--line-height: 1.875rem;
+  --text-body: 1.1875rem;
+  --text-body--line-height: 1.8125rem;
+  --text-label: 1.125rem;
+  --text-label--line-height: 1.625rem;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { background: #fff; color: var(--color-deep); font-family: var(--font-sans); font-size: var(--text-body); line-height: var(--text-body--line-height); }
+  h1, h2 { font-weight: 800; }
+  h1 { font-size: var(--text-display); line-height: var(--text-display--line-height); letter-spacing: -0.02em; }
+  h2 { font-size: var(--text-heading); line-height: var(--text-heading--line-height); }
+  :focus-visible { outline: 3px solid var(--color-deep); outline-offset: 3px; }
+  button { cursor: pointer; }
+
+  @media (width >= 64rem) {
+    :root {
+      --text-display: 7rem; --text-display--line-height: 6.125rem;
+      --text-heading: 3.5rem; --text-heading--line-height: 3.75rem;
+      --text-title: 1.875rem; --text-title--line-height: 2.375rem;
+      --text-body: 1.375rem; --text-body--line-height: 2.125rem;
+      --text-label: 1.25rem; --text-label--line-height: 1.75rem;
+    }
+    h2 { letter-spacing: -0.02em; }
+  }
+}
+
+@utility gutter { padding-inline: max(1.25rem, calc((100% - 75rem) / 2)); }
+@utility section-y { padding-block: 4rem; @media (width >= 64rem) { padding-block: 7rem; } }
+@utility rope {
+  height: 8px;
+  background: repeating-linear-gradient(90deg, var(--color-float) 0 18px, #fff 18px 36px);
+  @media (width >= 64rem) { height: 10px; background: repeating-linear-gradient(90deg, var(--color-float) 0 26px, #fff 26px 52px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
